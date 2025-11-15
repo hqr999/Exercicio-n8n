@@ -1,0 +1,6 @@
+postgres_data_orion
+evolution_instances_orion 
+n8n_data_orion
+postgres_data_orion
+redis_data_orion
+.env

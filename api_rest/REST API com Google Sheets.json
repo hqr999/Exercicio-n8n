@@ -1,0 +1,597 @@
+{
+  "name": "REST API com Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "18Dbiqm5_INNwZbGyg0qXkmzy3pcCu10ZRO213SwL3dE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18Dbiqm5_INNwZbGyg0qXkmzy3pcCu10ZRO213SwL3dE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id ": "={{$json.body.id}}",
+            "nome": "={{$json.body.nome}}",
+            "custo": "={{$json.body.custo}}",
+            "categoria": "={{$json.body.categoria}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id ",
+              "displayName": "id ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nome",
+              "displayName": "nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "custo",
+              "displayName": "custo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "categoria",
+              "displayName": "categoria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "18234965-b2f7-4e53-b365-8c0abbeb7579",
+      "name": "Append row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        912,
+        0
+      ],
+      "typeVersion": 4.7,
+      "credentials": {
+        "googleApi": {
+          "id": "v0n9LxBTRbKhzzBU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "produto",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "3d350ba8-ca89-4d23-b96d-1de4ea852448",
+      "name": "Webhook: Create",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        688,
+        0
+      ],
+      "webhookId": "e9177cf8-aab6-4cc0-8086-073c294dd575",
+      "typeVersion": 2.1
+    },
+    {
+      "parameters": {
+        "path": "produto/todos",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "4734f919-0d67-4621-ac59-d22e1ddeda1c",
+      "name": "Webhook: Read All",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        688,
+        224
+      ],
+      "webhookId": "e9177cf8-aab6-4cc0-8086-073c294dd575",
+      "typeVersion": 2.1
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"status\": \"sucesso\",\n  \"message\": \"Entrada criada.\"\n}",
+        "options": {}
+      },
+      "id": "c5c5a86c-e27e-438e-881e-8ab2bfd97ad6",
+      "name": "Respond to Webhook: Create",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        1136,
+        0
+      ],
+      "typeVersion": 1.4
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "id": "df992410-096f-4afd-be53-6aaebb6516a0",
+      "name": "Respond to Webhook: Read All",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        1136,
+        224
+      ],
+      "typeVersion": 1.4
+    },
+    {
+      "parameters": {
+        "path": "produto",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "4286676f-0662-4b3a-84e9-1b059d3bbf10",
+      "name": "Webhook: Read",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        688,
+        448
+      ],
+      "webhookId": "e9177cf8-aab6-4cc0-8086-073c294dd575",
+      "typeVersion": 2.1
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "18Dbiqm5_INNwZbGyg0qXkmzy3pcCu10ZRO213SwL3dE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18Dbiqm5_INNwZbGyg0qXkmzy3pcCu10ZRO213SwL3dE/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "27db68b1-6cce-422d-936a-cb8c37a00067",
+      "name": "Get rows in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        912,
+        224
+      ],
+      "typeVersion": 4.7,
+      "credentials": {
+        "googleApi": {
+          "id": "v0n9LxBTRbKhzzBU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "18Dbiqm5_INNwZbGyg0qXkmzy3pcCu10ZRO213SwL3dE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18Dbiqm5_INNwZbGyg0qXkmzy3pcCu10ZRO213SwL3dE/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "id ",
+              "lookupValue": "={{ $json.query.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6fa2f4d2-52ac-4fea-9ab7-b80131aee52b",
+      "name": "Get row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        912,
+        448
+      ],
+      "typeVersion": 4.7,
+      "credentials": {
+        "googleApi": {
+          "id": "v0n9LxBTRbKhzzBU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"msg\": \"sucesso\"\n}",
+        "options": {}
+      },
+      "id": "9d03be4d-8506-44fe-9120-61320bd62655",
+      "name": "Respond to Webhook: Read",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        1136,
+        448
+      ],
+      "typeVersion": 1.4
+    },
+    {
+      "parameters": {
+        "httpMethod": "PUT",
+        "path": "produto",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "81a58e3d-145b-43ac-a73a-b4bf871fd052",
+      "name": "Webhook: Update",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        688,
+        672
+      ],
+      "webhookId": "e9177cf8-aab6-4cc0-8086-073c294dd575",
+      "typeVersion": 2.1
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "18Dbiqm5_INNwZbGyg0qXkmzy3pcCu10ZRO213SwL3dE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18Dbiqm5_INNwZbGyg0qXkmzy3pcCu10ZRO213SwL3dE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id ": "={{ $json.id }}",
+            "nome": "={{ $json.nome }}",
+            "custo": "={{ $json.custo }}",
+            "categoria": "={{ $json.categoria }}"
+          },
+          "matchingColumns": [
+            "id "
+          ],
+          "schema": [
+            {
+              "id": "id ",
+              "displayName": "id ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nome",
+              "displayName": "nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "custo",
+              "displayName": "custo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "categoria",
+              "displayName": "categoria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "3ef1927b-b35d-42c6-b4a7-4d47059baf19",
+      "name": "Update row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1136,
+        672
+      ],
+      "typeVersion": 4.7,
+      "credentials": {
+        "googleApi": {
+          "id": "v0n9LxBTRbKhzzBU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"status\": \"success\",\n  \"message\": \"Record updated.\"\n}",
+        "options": {}
+      },
+      "id": "6e1acd83-a949-48a1-9020-c3b4c3f76755",
+      "name": "Respond to Webhook: Update",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        1360,
+        672
+      ],
+      "typeVersion": 1.4
+    },
+    {
+      "parameters": {
+        "httpMethod": "DELETE",
+        "path": "produto",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "3e4506e3-19a7-4246-b68b-8f07c4704ad9",
+      "name": "Webhook: Delete",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        688,
+        896
+      ],
+      "webhookId": "e9177cf8-aab6-4cc0-8086-073c294dd575",
+      "typeVersion": 2.1
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "18Dbiqm5_INNwZbGyg0qXkmzy3pcCu10ZRO213SwL3dE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18Dbiqm5_INNwZbGyg0qXkmzy3pcCu10ZRO213SwL3dE/edit#gid=0"
+        },
+        "startIndex": "={{ $json.query.id.toNumber() + 1  }}"
+      },
+      "id": "7042efca-8bc4-4c1c-8353-0665bfb3db80",
+      "name": "Delete rows or columns from sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        912,
+        896
+      ],
+      "typeVersion": 4.7,
+      "credentials": {
+        "googleApi": {
+          "id": "v0n9LxBTRbKhzzBU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"status\": \"success\",\n  \"message\": \"Record deleted.\"\n}",
+        "options": {}
+      },
+      "id": "833be0af-5484-4de6-8b9b-d120c754e9dc",
+      "name": "Respond to Webhook: Delete",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        1136,
+        896
+      ],
+      "typeVersion": 1.4
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"id\": {{ $json.query.id }}\n  {{ $if($json.body.keys().length > 0, ', ' + $json.body.toJsonString().replace('{', '').replace('}', ''), '') }}\n}\n",
+        "options": {}
+      },
+      "id": "bc14d103-0676-4e41-be4f-ae32f7be197c",
+      "name": "Prepare Fields for Update",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        912,
+        672
+      ],
+      "typeVersion": 3.4
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook: Read": {
+      "main": [
+        [
+          {
+            "node": "Get row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Create": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Delete": {
+      "main": [
+        [
+          {
+            "node": "Delete rows or columns from sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Update": {
+      "main": [
+        [
+          {
+            "node": "Prepare Fields for Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook: Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get rows in sheet": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook: Read All",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Read All": {
+      "main": [
+        [
+          {
+            "node": "Get rows in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook: Create",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook: Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Fields for Update": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete rows or columns from sheet": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook: Delete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c16ca968-b606-4a5e-9f31-eb96a4aded54",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "17576d04a48f54985c12ebc1d2b2cfafcb6d27445b37136e1fd9c012527b9a9e"
+  },
+  "id": "DXb0NJctrZtJMREP",
+  "tags": []
+}
